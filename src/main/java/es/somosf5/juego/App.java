@@ -6,7 +6,7 @@ import java.util.Scanner;
 /** Menu de consola para jugar contra el ordenador. */
 public class App {
 
-    private static final String[] JUGADAS = {Juego.PIEDRA, Juego.PAPEL, Juego.TIJERA};
+    private static final String[] JUGADAS = { Juego.PIEDRA, Juego.PAPEL, Juego.TIJERA };
 
     public static void main(String[] args) {
         // La clave NUNCA se escribe en el codigo: se lee de una variable de entorno.
@@ -21,6 +21,8 @@ public class App {
         Random azar = new Random();
 
         System.out.println("=== PIEDRA, PAPEL O TIJERA ===");
+        int puntosJugador = 0;
+        int puntosMaquina = 0;
         while (true) {
             System.out.print("Elige piedra, papel o tijera (o 'salir'): ");
             if (!teclado.hasNextLine()) {
@@ -32,7 +34,14 @@ public class App {
             }
             String maquina = JUGADAS[azar.nextInt(JUGADAS.length)];
             System.out.println("La maquina elige: " + maquina);
-            System.out.println("Resultado: " + Juego.ganador(jugador, maquina));
+            String resultado = Juego.ganador(jugador, maquina);
+            System.out.println("Resultado: " + resultado);
+            if (resultado.equals("jugador")) {
+                puntosJugador++;
+            } else if (resultado.equals("maquina")) {
+                puntosMaquina++;
+            }
+            System.out.println("Marcador -> Tú: " + puntosJugador + " | Máquina: " + puntosMaquina);
         }
         System.out.println("Gracias por jugar!");
     }
