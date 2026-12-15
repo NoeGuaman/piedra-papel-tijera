@@ -10,7 +10,7 @@ public class App {
 
     public static void main(String[] args) {
         // La clave NUNCA se escribe en el codigo: se lee de una variable de entorno.
-        String apiKey = System.getenv("API_KEY");
+        String apiKey = "clave-de-prueba-NO-REAL-123";
         if (apiKey == null || apiKey.isBlank()) {
             System.out.println("[modo offline] Sin API_KEY: las puntuaciones no se guardan online.");
         } else {
