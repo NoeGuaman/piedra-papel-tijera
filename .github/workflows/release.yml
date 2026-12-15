@@ -1,0 +1,33 @@
+# CD = Despliegue Continuo
+# Cuando algo entra en main (un merge), GitHub genera el .jar
+# y lo publica como una Release descargable.
+name: Release
+
+on:                          # CUANDO
+  push:
+    branches: [main]
+
+permissions:
+  contents: write            # permiso para crear Releases
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compilar, pasar tests y generar el .jar
+        run: mvn -B package
+
+      - name: Publicar la Release
+        run: gh release create "v${{ github.run_number }}" target/juego.jar --title "Version ${{ github.run_number }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # secreto automatico que GitHub crea solo

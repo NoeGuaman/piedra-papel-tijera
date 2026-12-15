@@ -1,0 +1,31 @@
+# CI = Integracion Continua
+# Cada vez que se abre o actualiza un Pull Request hacia main,
+# GitHub compila el proyecto y ejecuta los tests.
+name: CI
+
+on:                          # CUANDO
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:                     # este nombre ("tests") es el que exigiras al proteger main
+    runs-on: ubuntu-latest   # DONDE: un ordenador Linux limpio en la nube
+    steps:                   # QUE: los pasos, en orden
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Ejecutar los tests
+        run: mvn -B test
+
+      # El secreto llega como variable de entorno. En el log sale como ***
+      - name: Comprobar el secreto
+        run: echo "La clave es $API_KEY"
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
