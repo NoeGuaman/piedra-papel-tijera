@@ -14,13 +14,13 @@ public class Juego {
     /**
      * Decide quien gana una ronda.
      *
-     * @param jugador  jugada de la persona
-     * @param maquina  jugada del ordenador
+     * @param jugador jugada de la persona
+     * @param maquina jugada del ordenador
      * @return "jugador", "maquina" o "empate"
      */
     public static String ganador(String jugador, String maquina) {
         if (jugador.equals(maquina)) {
-            return "empate";
+            return "empate!";
         }
         if (gana(jugador, maquina)) {
             return "jugador";
@@ -31,7 +31,7 @@ public class Juego {
     /** Devuelve true si la jugada a vence a la jugada b. */
     private static boolean gana(String a, String b) {
         return (a.equals(PIEDRA) && b.equals(TIJERA))
-            || (a.equals(TIJERA) && b.equals(PAPEL))
-            || (a.equals(PAPEL) && b.equals(PIEDRA));
+                || (a.equals(TIJERA) && b.equals(PAPEL))
+                || (a.equals(PAPEL) && b.equals(PIEDRA));
     }
 }
