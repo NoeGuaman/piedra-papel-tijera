@@ -20,7 +20,7 @@ public class Juego {
      */
     public static String ganador(String jugador, String maquina) {
         if (jugador.equals(maquina)) {
-            return "empate!";
+            return "empate";
         }
         if (gana(jugador, maquina)) {
             return "jugador";
